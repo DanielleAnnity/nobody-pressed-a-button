@@ -4,14 +4,11 @@ import os
 from pathlib import Path
 
 
-EXCUSE = (
-    "Sorry I'm late. Five of us stood in the elevator for six minutes, "
-    "all facing forward, before anyone admitted nobody had pressed a button."
-)
+EXCUSE = "Sorry I'm late. I let one car merge, and word got around."
 DEFAULT_OUTPUT_DIR = "/output"
 MAX_CHARACTERS = 160
 APOLOGY = "Sorry I'm late."
-FINAL_WORD = "button"
+FINAL_WORD = "around"
 
 
 def validate_entry(text: str) -> None:
@@ -24,7 +21,7 @@ def validate_entry(text: str) -> None:
     if not text.startswith(APOLOGY):
         raise SystemExit("Invalid entry: must open with the apology.")
     if text.split()[-1].rstrip(".!?,;:") != FINAL_WORD:
-        raise SystemExit("Invalid entry: the last word must be 'button'.")
+        raise SystemExit(f"Invalid entry: the last word must be '{FINAL_WORD}'.")
 
 
 def write_entry(output_dir: Path) -> None:
